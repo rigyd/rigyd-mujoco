@@ -11,7 +11,7 @@ keywords = ["rigyd", "mujoco", "mjcf", "simready", "robotics", "simulation"]
 
 [project.urls]
 Homepage = "https://rigyd.com"
-Repository = "https://github.com/ARTLabs-Engineering/rigyd-mujoco"
+Repository = "https://github.com/rigyd/rigyd-mujoco"
 
 [build-system]
 requires = ["setuptools>=68"]
