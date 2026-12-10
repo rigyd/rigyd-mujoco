@@ -17,7 +17,7 @@ from .errors import RigydError
 
 # Identifies SDK traffic so the API can attribute usage (parameters.client).
 CLIENT_NAME = "rigyd-mujoco"
-CLIENT_VERSION = "1.0.0"
+CLIENT_VERSION = "1.0.1"
 CLIENT_TAG = "mujoco"
 
 
