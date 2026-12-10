@@ -1,6 +1,6 @@
 [project]
 name = "rigyd-mujoco"
-version = "1.0.0"
+version = "1.0.1"
 description = "Convert any 3D model, text prompt, or image into a physics-enabled MuJoCo (MJCF) asset with Rigyd, and load it straight into MuJoCo."
 authors = [{ name = "Rigyd", email = "hello@rigyd.com" }]
 readme = "README.md"
