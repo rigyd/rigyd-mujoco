@@ -4,7 +4,7 @@
     rigyd.configure(api_key="rgyd_live_...")          # or set RIGYD_API_KEY
 
     model = rigyd.load_model(prompt="a wooden chair") # -> mujoco.MjModel
-    model = rigyd.load_model(file="chair.glb", target_triangle_count=50_000)
+    model = rigyd.load_model(file="chair.glb")
     model = rigyd.load_model(images=["front.png", "right.png", "back.png", "left.png"])
 
     # lower level
@@ -45,8 +45,7 @@ def _client() -> RigydClient:
 
 
 def convert(*, file: Optional[str] = None, prompt: Optional[str] = None,
-            images: Optional[List[str]] = None,
-            target_triangle_count: Optional[int] = None) -> Job:
+            images: Optional[List[str]] = None) -> Job:
     """Start a conversion and return a Job. Provide exactly one input."""
     client = _client()
     given = [name for name, val in
@@ -54,7 +53,7 @@ def convert(*, file: Optional[str] = None, prompt: Optional[str] = None,
     if len(given) != 1:
         raise RigydError("Provide exactly one of file=, prompt=, or images=.")
     if file:
-        data = client.create_from_file(file, target_triangle_count)
+        data = client.create_from_file(file)
     elif prompt:
         data = client.generate_from_prompt(prompt)
     else:
@@ -70,12 +69,10 @@ generate = convert
 
 def load_model(*, file: Optional[str] = None, prompt: Optional[str] = None,
                images: Optional[List[str]] = None,
-               target_triangle_count: Optional[int] = None,
                on_progress: Optional[Callable[[Job], None]] = None,
                dest: Optional[str] = None):
     """Convert, wait, and return a ready ``mujoco.MjModel``."""
-    job = convert(file=file, prompt=prompt, images=images,
-                  target_triangle_count=target_triangle_count)
+    job = convert(file=file, prompt=prompt, images=images)
     job.wait(on_progress=on_progress)
     return job.load(dest=dest)
 

@@ -28,8 +28,7 @@ rigyd.configure()                                  # reads RIGYD_API_KEY
 # one call: convert + wait + return a loaded model
 model = rigyd.load_model(prompt="a wooden dining chair")     # text  (2 credits)
 model = rigyd.load_model(images=["front.png"])               # image (3 credits)
-model = rigyd.load_model(file="chair.glb",
-                         target_triangle_count=50_000)        # 3D file (1 credit)
+model = rigyd.load_model(file="chair.glb")                   # 3D file (1 credit)
 
 # lower level
 job = rigyd.convert(prompt="a wooden dining chair")

@@ -25,7 +25,7 @@ model = rigyd.load_model(prompt="a wooden chair")   # or file="chair.glb" / imag
 #   -> mujoco.MjModel, downloaded+unzipped under a cache dir
 
 # lower level
-job   = rigyd.convert(file="chair.glb", target_triangle_count=50_000)
+job   = rigyd.convert(file="chair.glb")
 job.wait()                                          # polls until completed/failed (progress callback)
 path  = job.download(format="mjcf", dest="assets/") # returns path to {asset}.xml
 model = mujoco.MjModel.from_xml_path(path)
@@ -55,7 +55,7 @@ rigyd-mujoco/
 - **M0 — Scaffold:** `pyproject.toml`, package skeleton, `configure()`.
 - **M1 — Client + Job:** `convert(...)` → `POST`; `Job.wait()` polling with progress; error handling.
 - **M2 — Download + load (vertical slice):** `download(format="mjcf")` unzip with correct relative paths; `load_model(...)` returns a `mujoco.MjModel`. **Proof of integration.**
-- **M3 — All input flows:** file upload (+`target_triangle_count`), text, 1–4 images.
+- **M3 — All input flows:** file upload, text, 1–4 images.
 - **M4 — Polish + Menagerie:** cache dir, `examples/quickstart.py`, `menagerie_layout.md`; basic tests; `README`.
 - **M5 — Publish:** PyPI release (`pip install rigyd-mujoco`).
 

@@ -5,7 +5,7 @@ Exercises create -> poll -> download MJCF -> (optionally) load into MuJoCo.
 
     export RIGYD_API_KEY=rgyd_live_xxx
     python scripts/smoke_test.py --prompt "a wooden dining chair"
-    python scripts/smoke_test.py --file model.glb --tris 50000
+    python scripts/smoke_test.py --file model.glb
     python scripts/smoke_test.py --images front.png right.png back.png left.png
     # reuse an already-completed job (no credits spent):
     python scripts/smoke_test.py --job <job_id>
@@ -25,7 +25,6 @@ def main() -> int:
     ap.add_argument("--prompt")
     ap.add_argument("--file")
     ap.add_argument("--images", nargs="+")
-    ap.add_argument("--tris", type=int, default=None)
     ap.add_argument("--job", help="reuse an existing completed job id")
     args = ap.parse_args()
 
@@ -40,7 +39,7 @@ def main() -> int:
         elif args.prompt:
             job = rigyd.convert(prompt=args.prompt)
         elif args.file:
-            job = rigyd.convert(file=args.file, target_triangle_count=args.tris)
+            job = rigyd.convert(file=args.file)
         elif args.images:
             job = rigyd.convert(images=args.images)
         else:
