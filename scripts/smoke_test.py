@@ -4,9 +4,10 @@
 Exercises create -> poll -> download MJCF -> (optionally) load into MuJoCo.
 
     export RIGYD_API_KEY=rgyd_live_xxx
-    python scripts/smoke_test.py --prompt "a wooden dining chair"
+    python scripts/smoke_test.py --prompt "a wooden dining chair" --task "push the chair to a table"
     python scripts/smoke_test.py --file model.glb
-    python scripts/smoke_test.py --images front.png right.png back.png left.png
+    python scripts/smoke_test.py --images front.png right.png back.png left.png \
+        --prompt "a wooden dining chair" --task "push the chair to a table"
     # reuse an already-completed job (no credits spent):
     python scripts/smoke_test.py --job <job_id>
 """
@@ -23,6 +24,7 @@ import rigyd  # noqa: E402
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt")
+    ap.add_argument("--task", help="what the robot will do with the asset")
     ap.add_argument("--file")
     ap.add_argument("--images", nargs="+")
     ap.add_argument("--job", help="reuse an existing completed job id")
@@ -36,12 +38,10 @@ def main() -> int:
     try:
         if args.job:
             job = rigyd.Job(rigyd._client(), {"id": args.job})
-        elif args.prompt:
-            job = rigyd.convert(prompt=args.prompt)
         elif args.file:
             job = rigyd.convert(file=args.file)
-        elif args.images:
-            job = rigyd.convert(images=args.images)
+        elif args.prompt or args.images:
+            job = rigyd.convert(prompt=args.prompt, images=args.images, robot_task=args.task)
         else:
             print("Pass --prompt, --file, --images, or --job.")
             return 2

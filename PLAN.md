@@ -8,7 +8,8 @@ MuJoCo **engine plugins** (C++ `mjp_registerPlugin`, declared via `<extension><p
 
 ## Integration contract (from `api.rigyd.com`)
 Base: `https://api.rigyd.com/api`. Auth: `Authorization: Bearer rgyd_live_…`.
-- `POST /conversions` (3D file) / `POST /conversions/generate` (text 2cr | 1–4 images 3cr)
+- `POST /conversions` (3D file) / `POST /compositions/generate` (text, or 1 or 4 images; needs `prompt` and `robot_task`)
+- `GET /compositions/:id` → poll `workflow` until `conversion_job_id` is there
 - `GET /conversions/:id` → poll `status`/`progress`/`stage`
 - `GET /conversions/:id/result?format=mjcf` → ZIP: `mjcf/{asset}/{asset}.xml`, `meshes/*.stl`, `textures/*.png`
 

@@ -112,17 +112,26 @@ class RigydClient:
             {}, [("file", os.path.basename(file_path), data, _mime_for(file_path))])
         return self._request("POST", "/conversions", body=body, content_type=ctype).get("data", {})
 
-    def generate_from_prompt(self, prompt: str) -> Dict[str, Any]:
-        return self._post_json("/conversions/generate", {"prompt": prompt}).get("data", {})
+    def generate_from_prompt(self, prompt: str, robot_task: str) -> Dict[str, Any]:
+        """Start a composition that converts itself when its prototype is ready."""
+        return self._post_json("/compositions/generate", {
+            "prompt": prompt, "robot_task": robot_task, "auto_submit": True,
+        }).get("data", {})
 
-    def generate_from_images(self, image_paths: List[str]) -> Dict[str, Any]:
+    def generate_from_images(self, image_paths: List[str], prompt: str,
+                             robot_task: str) -> Dict[str, Any]:
         files = []
         for p in image_paths:
             with open(p, "rb") as fh:
-                files.append(("images", os.path.basename(p), fh.read(), _mime_for(p)))
-        body, ctype = _encode_multipart({}, files)
-        return self._request("POST", "/conversions/generate",
+                files.append(("images[]", os.path.basename(p), fh.read(), _mime_for(p)))
+        body, ctype = _encode_multipart({
+            "prompt": prompt, "robot_task": robot_task, "auto_submit": "true",
+        }, files)
+        return self._request("POST", "/compositions/generate",
                              body=body, content_type=ctype).get("data", {})
+
+    def get_composition(self, composition_id: str) -> Dict[str, Any]:
+        return self._request("GET", f"/compositions/{composition_id}").get("data", {})
 
     def get_job(self, job_id: str) -> Dict[str, Any]:
         return self._request("GET", f"/conversions/{job_id}").get("data", {})
