@@ -23,7 +23,7 @@ from .job import Job
 
 __all__ = ["configure", "convert", "generate", "load_model", "account",
            "Job", "RigydError", "RigydClient"]
-__version__ = "1.0.1"
+__version__ = "1.1.0"
 
 _DEFAULT = {"client": None}
 
