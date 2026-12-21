@@ -9,7 +9,6 @@ import json
 import mimetypes
 import os
 import uuid
-import warnings
 import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional
@@ -47,15 +46,14 @@ def _encode_multipart(fields: Dict[str, str], files: List[tuple]) -> tuple:
     return bytes(out), f"multipart/form-data; boundary={boundary}"
 
 
-def ignore_triangle_count(value) -> None:
-    """Rigyd no longer reduces meshes, so ``target_triangle_count`` does nothing.
-    It is still accepted for one release, so that older code keeps running."""
+def refuse_triangle_count(value) -> None:
+    """``target_triangle_count`` was removed. ``None`` still passes, so that code
+    which never asked for a reduction keeps running."""
     if value is not None:
-        # FutureWarning, because Python hides DeprecationWarning from most users.
-        warnings.warn(
-            "target_triangle_count is ignored: Rigyd no longer reduces meshes, so the model is "
-            "converted with the triangles it has. The argument will be removed.",
-            FutureWarning, stacklevel=3)
+        raise RigydError(
+            "target_triangle_count was removed: Rigyd no longer reduces meshes. Nothing was "
+            "uploaded or charged. Leave it out, and use a model that already has the triangle "
+            "count you want.")
 
 
 class RigydClient:
@@ -119,7 +117,7 @@ class RigydClient:
 
     def create_from_file(self, file_path: str,
                          target_triangle_count: Optional[int] = None) -> Dict[str, Any]:
-        ignore_triangle_count(target_triangle_count)
+        refuse_triangle_count(target_triangle_count)
         with open(file_path, "rb") as fh:
             data = fh.read()
         body, ctype = _encode_multipart(

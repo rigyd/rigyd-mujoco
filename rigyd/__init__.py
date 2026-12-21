@@ -17,7 +17,7 @@
 import os
 from typing import Callable, List, Optional
 
-from .client import RigydClient, ignore_triangle_count
+from .client import RigydClient, refuse_triangle_count
 from .errors import RigydError
 from .job import Job
 
@@ -52,9 +52,9 @@ def convert(*, file: Optional[str] = None, prompt: Optional[str] = None,
     """Start a conversion and return a Job.
 
     Either ``file=`` alone, or ``prompt=`` and ``robot_task=`` (what the robot
-    will do with the asset), with ``images=`` as optional references. ``target_triangle_count`` is
-    ignored: Rigyd no longer reduces meshes."""
-    ignore_triangle_count(target_triangle_count)
+    will do with the asset), with ``images=`` as optional references. ``target_triangle_count``
+    was removed: anything but ``None`` is an error."""
+    refuse_triangle_count(target_triangle_count)
     client = _client()
     if file:
         if prompt or images or robot_task:
@@ -85,7 +85,7 @@ def load_model(*, file: Optional[str] = None, prompt: Optional[str] = None,
                on_progress: Optional[Callable[[Job], None]] = None,
                dest: Optional[str] = None):
     """Convert, wait, and return a ready ``mujoco.MjModel``."""
-    ignore_triangle_count(target_triangle_count)
+    refuse_triangle_count(target_triangle_count)
     job = convert(file=file, prompt=prompt, images=images, robot_task=robot_task)
     job.wait(on_progress=on_progress)
     return job.load(dest=dest)

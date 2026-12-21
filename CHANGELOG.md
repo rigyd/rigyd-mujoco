@@ -11,9 +11,9 @@
   `Job.composition_id` identifies it until then. `wait()` allows 50 minutes for
   text and image inputs, 20 for a 3D file.
 - Mesh reduction is gone, because the Rigyd API no longer offers it.
-  `target_triangle_count` is still accepted by `convert()`, `load_model()` and
-  `RigydClient.create_from_file()`, but does nothing. A value other than `None`
-  gives a `FutureWarning`. It will be removed in a later release.
+  `target_triangle_count` is removed from `convert()`, `load_model()` and
+  `RigydClient.create_from_file()`. Passing `None` still works; anything else
+  raises a `RigydError` before a file is uploaded, so nothing is charged.
 
 ## [1.0.1] - 2026-12-10
 - Package metadata: the repository link points at github.com/rigyd/rigyd-mujoco.
