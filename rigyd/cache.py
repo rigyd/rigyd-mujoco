@@ -47,6 +47,8 @@ def _find(root: str, exts: Tuple[str, ...]) -> Optional[str]:
         for name in files:
             if name.lower().endswith(exts):
                 candidates.append(os.path.join(dirpath, name))
+    # `<name>_scene.xml` is `<name>.xml` with a floor under it: the one to open.
+    candidates = [p for p in candidates if p.endswith("_scene.xml") and p[:-len("_scene.xml")] + ".xml" in candidates] or candidates
     # Shallowest path wins (the asset root file, not a nested payload).
     candidates.sort(key=lambda p: (p.count(os.sep), len(p)))
     return candidates[0] if candidates else None
